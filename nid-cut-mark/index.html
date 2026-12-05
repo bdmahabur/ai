@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NID Cut Mark</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='8' width='26' height='16' rx='3' fill='none' stroke='%232563EB' stroke-width='3.5'/%3E%3Ccircle cx='3' cy='3' r='3' fill='%23e5484d'/%3E%3Ccircle cx='29' cy='3' r='3' fill='%23e5484d'/%3E%3Ccircle cx='3' cy='29' r='3' fill='%23e5484d'/%3E%3Ccircle cx='29' cy='29' r='3' fill='%23e5484d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f4f5f8;--card:#fff;--ink:#1b2236;--mute:#667089;--line:#d9dde8;--acc:#2b3a67;--dot:#e5484d;--onacc:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10131c;--card:#181d2b;--ink:#e8ebf4;--mute:#97a0b8;--line:#2a3147;--acc:#8fa6ff;--dot:#ff6b70;--onacc:#10131c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10131c;--card:#181d2b;--ink:#e8ebf4;--mute:#97a0b8;--line:#2a3147;--acc:#8fa6ff;--dot:#ff6b70;--onacc:#10131c;color-scheme:dark}
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Hind Siliguri',system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+header h1{font-size:1.25rem;margin:0;flex:1}
+.ib,.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;cursor:pointer;font:inherit}
+.ib{width:40px;height:40px;display:grid;place-items:center}
+.ib.t{width:auto;padding:0 12px;font-weight:600}
+.btn{padding:9px 16px;font-weight:600}
+.btn.p{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:320px 1fr;gap:16px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+#drop{border:2px dashed var(--line);border-radius:12px;padding:22px 12px;text-align:center;cursor:pointer;color:var(--mute)}
+#drop.on{border-color:var(--acc);color:var(--ink)}
+#drop svg{width:30px;height:30px;color:var(--acc)}
+label{display:block;font-size:.9rem;color:var(--mute);margin-top:12px}
+label b{color:var(--ink);float:right;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--acc)}
+select{width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.chk{display:flex;gap:8px;align-items:center;color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+#info{margin-top:12px;font-size:.92rem;color:var(--mute)}
+#info div{color:var(--ink)}
+.stage{position:relative;display:grid;place-items:center;min-height:240px;overflow:auto;background:var(--bg);border:1.5px dashed var(--line);border-radius:12px}
+.stage:has(#out:not([hidden])){border-style:solid;padding:14px}
+#out{max-width:100%;height:auto;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.18)}
+.hint{color:var(--mute);padding:20px;text-align:center}
+.hint::before{content:'';display:block;width:46px;height:46px;margin:0 auto 10px;background:var(--acc);opacity:.5;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='3'/%3E%3Ccircle cx='9' cy='10' r='1.8'/%3E%3Cpath d='M21 16l-5-5-8 8'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='3'/%3E%3Ccircle cx='9' cy='10' r='1.8'/%3E%3Cpath d='M21 16l-5-5-8 8'/%3E%3C/svg%3E") center/contain no-repeat}
+#ld{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--card);opacity:.94;z-index:5;text-align:center;padding:20px}
+#ld.on{display:flex}
+.sp{width:44px;height:44px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--acc);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.sp{animation-duration:2s}}
+#ldt{font-weight:600}
+#ldn{color:var(--mute);font-size:.9rem;max-width:90%;overflow-wrap:anywhere}
+#pp{display:none}
+@media print{@page{margin:0}body>.wrap{display:none}#pp{display:block}#pp img{display:block}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <svg viewBox="0 0 24 24" style="width:28px;height:28px;color:var(--acc)"><rect x="4" y="7" width="16" height="10" rx="2"/><circle cx="2.5" cy="2.5" r="1" fill="var(--dot)" stroke="none"/><circle cx="21.5" cy="2.5" r="1" fill="var(--dot)" stroke="none"/><circle cx="2.5" cy="21.5" r="1" fill="var(--dot)" stroke="none"/><circle cx="21.5" cy="21.5" r="1" fill="var(--dot)" stroke="none"/></svg>
+  <h1 data-i="title"></h1>
+  <button class="ib t" id="lang" aria-label="Language">EN</button>
+  <button class="ib" id="theme" aria-label="Theme"><svg id="ico" viewBox="0 0 24 24"></svg></button>
+</header>
+<div class="grid">
+  <section class="panel">
+    <div id="drop" tabindex="0" role="button">
+      <svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>
+      <div data-i="drop"></div>
+    </div>
+    <input type="file" id="file" accept="application/pdf,image/*" hidden>
+    <label><span data-i="mode"></span>
+      <select id="mode"><option value="edges" data-i="m1"></option><option value="corners" data-i="m2"></option></select></label>
+    <label><span data-i="shape"></span>
+      <select id="shape"><option value="sq" data-i="s1"></option><option value="rd" data-i="s2"></option></select></label>
+    <label><span data-i="dot"></span><b id="vdot"></b><input type="range" id="dot" min="0.3" max="2" step="0.1"></label>
+    <label><span data-i="gap"></span><b id="vgap"></b><input type="range" id="gap" min="0.5" max="6" step="0.1"></label>
+    <label><span data-i="margin"></span><b id="vmargin"></b><input type="range" id="margin" min="-2" max="10" step="0.1"></label>
+    <label><span data-i="thr"></span><b id="vthr"></b><input type="range" id="thr" min="60" max="250" step="5"></label>
+    <label><span data-i="paper"></span><select id="paper"><option value="210">A4</option><option value="215.9">Letter</option></select></label>
+    <label class="chk"><input type="checkbox" id="equal"><span data-i="equal"></span></label>
+    <div class="row">
+      <button class="btn p" id="dl" disabled data-i="dl"></button>
+      <button class="btn p" id="dlp" disabled data-i="dlp"></button>
+      <button class="btn" id="pr" disabled data-i="pr"></button>
+    </div>
+    <div id="info"></div>
+  </section>
+  <section class="panel">
+    <div class="stage"><canvas id="out" hidden></canvas><div class="hint" id="hint" data-i="hint"></div>
+      <div id="ld" role="status" aria-live="polite"><div class="sp"></div><div id="ldt"></div><div id="ldn"></div></div></div>
+  </section>
+</div>
+</div>
+<div id="pp"><img id="ppi" alt=""></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const TX={
+bn:{title:'আইডি কার্ড কাটার গাইড',drop:'PDF বা ছবি এখানে ছাড়ুন / ট্যাপ করুন',mode:'ডটের ধরন',shape:'মার্কের আকার',s1:'চৌকো (স্কয়ার)',s2:'গোল',m1:'বর্ডারের সোজা লাইনে (৮টি ডট)',m2:'কোণার বাইরে (৪টি ডট)',dot:'ডটের মাপ',gap:'কার্ডের বর্ডার থেকে দূরত্ব',margin:'কাটার মার্জিন (বাইরে +)',thr:'বর্ডার ডিটেকশন',paper:'ছবির কাগজ (শুধু ছবির জন্য)',equal:'দুই কার্ড সমান মাপের করুন',dl:'PNG সেভ',dlp:'PDF সেভ',saved:'সেভ হয়েছে: ',l1:'ফাইল আপলোড হচ্ছে…',l2:'পেজ প্রসেস হচ্ছে…',l3:'কার্ড খোঁজা হচ্ছে…',lw:'দয়া করে অপেক্ষা করুন',pr:'প্রিন্ট',hint:'ফাইল দিলে এখানে প্রিভিউ আসবে',found:'কার্ড পাওয়া গেছে',none:'কোনো কার্ড পাওয়া যায়নি। ডিটেকশন স্লাইডার বদলান।',card:'কার্ড',diff:'দুই কার্ডের পার্থক্য',err:'ফাইল পড়া যায়নি',saveerr:'সেভ হয়নি'},
+en:{title:'ID Card Cut Guide',drop:'Drop a PDF or image here / tap to choose',mode:'Dot style',shape:'Mark shape',s1:'Square',s2:'Round',m1:'On border lines (8 dots)',m2:'Outside corners (4 dots)',dot:'Dot size',gap:'Distance from card border',margin:'Cut margin (outward +)',thr:'Border detection',paper:'Image paper size (images only)',equal:'Make both cards equal size',dl:'Save PNG',dlp:'Save PDF',saved:'Saved: ',l1:'Uploading file…',l2:'Processing page…',l3:'Detecting cards…',lw:'Please wait',pr:'Print',hint:'Add a file to see the preview here',found:'cards found',none:'No card found. Adjust the detection slider.',card:'Card',diff:'Difference between cards',err:'Could not read the file',saveerr:'Save failed'}};
+const IC={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',moon:'<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>'};
+let S={lang:'bn',theme:'',mode:'edges',shape:'sq',dot:1,gap:1.5,margin:0.5,thr:250,paper:'210',equal:true};
+try{Object.assign(S,JSON.parse(localStorage.getItem('idcut')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('idcut',JSON.stringify(S))}catch(e){}};
+let src=null,cards=[],dlg=null,BASE='id-card';
+const dark=()=>S.theme?S.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+function ui(){
+  document.documentElement.lang=S.lang;
+  if(S.theme)document.documentElement.dataset.theme=S.theme;
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=TX[S.lang][e.dataset.i]);
+  $('#lang').textContent=S.lang==='bn'?'EN':'বাংলা';
+  $('#ico').innerHTML=dark()?IC.sun:IC.moon;
+  ['mode','shape','dot','gap','margin','thr','paper'].forEach(k=>$('#'+k).value=S[k]);
+  $('#equal').checked=S.equal;
+  $('#vdot').textContent=S.dot+' mm';$('#vgap').textContent=S.gap+' mm';$('#vmargin').textContent=S.margin+' mm';$('#vthr').textContent=S.thr;
+}
+$('#lang').onclick=()=>{S.lang=S.lang==='bn'?'en':'bn';save();ui();info()};
+$('#theme').onclick=()=>{S.theme=dark()?'light':'dark';save();ui()};
+['mode','shape','dot','gap','margin','thr','paper'].forEach(k=>$('#'+k).addEventListener('input',e=>{S[k]=k==='mode'||k==='shape'||k==='paper'?e.target.value:+e.target.value;save();ui();if(src)run(k==='thr'||k==='paper')}));
+$('#equal').onchange=e=>{S.equal=e.target.checked;save();if(src)run(false)};
+const drop=$('#drop');
+drop.onclick=()=>$('#file').click();
+drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')$('#file').click()};
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('on')};
+drop.ondragleave=()=>drop.classList.remove('on');
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('on');load(e.dataTransfer.files[0])};
+$('#file').onchange=e=>load(e.target.files[0]);
+
+const tick=()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,20)));
+async function step(k,name){
+  const t=TX[S.lang];
+  $('#ldt').textContent=t[k];$('#ldn').textContent=name?name+' · '+t.lw:t.lw;
+  await tick();
+}
+async function load(f){
+  if(!f)return;
+  BASE=(f.name.replace(/\.[^.\/\\]+$/,'').replace(/[\\\/:*?"<>|]+/g,'_').trim())||'id-card';
+  $('#ld').classList.add('on');$('#dl').disabled=$('#dlp').disabled=$('#pr').disabled=true;
+  try{
+    await step('l1',f.name);
+    let c=document.createElement('canvas'),pxMm;
+    if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){
+      pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
+      await step('l2',f.name);
+      const pg=await pdf.getPage(1),vp=pg.getViewport({scale:300/72});
+      c.width=vp.width;c.height=vp.height;
+      const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+      await pg.render({canvasContext:x,viewport:vp}).promise;
+      pxMm=300/25.4;src={c,pxMm,pdf:true};
+    }else{
+      const img=new Image();img.src=URL.createObjectURL(f);await img.decode();
+      await step('l2',f.name);
+      const k=Math.min(1,3500/Math.max(img.width,img.height));
+      c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+      const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+      src={c,pdf:false};
+    }
+    await step('l3',f.name);
+    run(true);
+  }catch(e){info(TX[S.lang].err)}
+  finally{$('#ld').classList.remove('on')}
+}
+function detect(c,thr){
+  const w=c.width,h=c.height,d=c.getContext('2d').getImageData(0,0,w,h).data,m=new Uint8Array(w*h);
+  for(let i=0,j=0;j<m.length;i+=4,j++)m[j]=(d[i]+d[i+1]+d[i+2])/3<thr?1:0;
+  const st=new Int32Array(w*h),out=[];
+  for(let s=0;s<m.length;s++){
+    if(m[s]!==1)continue;
+    let sp=0,x1=w,y1=h,x2=0,y2=0;st[sp++]=s;m[s]=2;
+    while(sp){
+      const p=st[--sp],x=p%w,y=(p-x)/w;
+      if(x<x1)x1=x;if(x>x2)x2=x;if(y<y1)y1=y;if(y>y2)y2=y;
+      for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+        const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=w||ny>=h)continue;
+        const q=ny*w+nx;if(m[q]===1){m[q]=2;st[sp++]=q}
+      }
+    }
+    if(x2-x1>w*.1&&y2-y1>h*.08)out.push({x1,y1,x2:x2+1,y2:y2+1});
+  }
+  return out.filter(a=>!out.some(b=>b!==a&&b.x1<=a.x1&&b.y1<=a.y1&&b.x2>=a.x2&&b.y2>=a.y2)).sort((a,b)=>a.y1-b.y1||a.x1-b.x1).slice(0,6);
+}
+function run(redetect){
+  if(!src.pdf)src.pxMm=src.c.width/+S.paper;
+  if(redetect||!src.raw)src.raw=detect(src.c,S.thr);
+  const px=src.pxMm,W=src.c.width,H=src.c.height;
+  let cs=src.raw.map(a=>({...a}));
+  if(S.equal&&cs.length>1){
+    const aw=cs.reduce((s,a)=>s+a.x2-a.x1,0)/cs.length,ah=cs.reduce((s,a)=>s+a.y2-a.y1,0)/cs.length;
+    cs=cs.map(a=>{const cx=(a.x1+a.x2)/2,cy=(a.y1+a.y2)/2;return{x1:cx-aw/2,x2:cx+aw/2,y1:cy-ah/2,y2:cy+ah/2}});
+  }
+  const c0=cs.map(a=>({...a}));
+  const mg=S.margin*px;
+  cs=cs.map(a=>({x1:a.x1-mg,y1:a.y1-mg,x2:a.x2+mg,y2:a.y2+mg}));
+  cards=cs;
+  const o=$('#out');o.width=W;o.height=H;
+  const x=o.getContext('2d');x.drawImage(src.c,0,0);
+  x.fillStyle='#000';
+  const g=S.gap*px;
+  const lim=(i,s)=>{
+    const a=c0[i];
+    let l=s==='L'?a.x1:s==='R'?W-a.x2:s==='T'?a.y1:H-a.y2;
+    c0.forEach(b=>{if(b===a)return;
+      if(s==='L'&&b.x2<=a.x1&&b.y1<a.y2&&b.y2>a.y1)l=Math.min(l,a.x1-b.x2);
+      if(s==='R'&&b.x1>=a.x2&&b.y1<a.y2&&b.y2>a.y1)l=Math.min(l,b.x1-a.x2);
+      if(s==='T'&&b.y2<=a.y1&&b.x1<a.x2&&b.x2>a.x1)l=Math.min(l,a.y1-b.y2);
+      if(s==='B'&&b.y1>=a.y2&&b.x1<a.x2&&b.x2>a.x1)l=Math.min(l,b.y1-a.y2)});
+    return Math.max(0,Math.min(g,l/2));
+  };
+  const dot=(px_,py_,gg)=>{const r=Math.min(S.dot/2*px,Math.max(gg*.45,px*.15));if(S.shape==='sq')x.fillRect(px_-r,py_-r,2*r,2*r);else{x.beginPath();x.arc(px_,py_,r,0,7);x.fill()}};
+  cs.forEach((a,i)=>{
+    const o=c0[i];
+    const L=lim(i,'L'),R=lim(i,'R'),T=lim(i,'T'),B=lim(i,'B');
+    const tl=Math.abs(mg)*2+4*px;
+    const hv=(s)=>cs.some(b=>b!==a&&(s==='L'?b.x2<=a.x1+tl&&b.y1<a.y2&&b.y2>a.y1:s==='R'?b.x1>=a.x2-tl&&b.y1<a.y2&&b.y2>a.y1:s==='T'?b.y2<=a.y1+tl&&b.x1<a.x2&&b.x2>a.x1:b.y1>=a.y2-tl&&b.x1<a.x2&&b.x2>a.x1));
+    const nL=hv('L'),nR=hv('R'),nT=hv('T'),nB=hv('B');
+    if(S.mode==='edges'){
+      if(!nL&&!nT)dot(o.x1-L,a.y1,L);if(!nL&&!nB)dot(o.x1-L,a.y2,L);
+      if(!nR&&!nT)dot(o.x2+R,a.y1,R);if(!nR&&!nB)dot(o.x2+R,a.y2,R);
+      if(!nT&&!nL)dot(a.x1,o.y1-T,T);if(!nT&&!nR)dot(a.x2,o.y1-T,T);
+      if(!nB&&!nL)dot(a.x1,o.y2+B,B);if(!nB&&!nR)dot(a.x2,o.y2+B,B);
+    }else{
+      if(!nL&&!nT)dot(o.x1-L,o.y1-T,Math.min(L,T));if(!nR&&!nT)dot(o.x2+R,o.y1-T,Math.min(R,T));
+      if(!nL&&!nB)dot(o.x1-L,o.y2+B,Math.min(L,B));if(!nR&&!nB)dot(o.x2+R,o.y2+B,Math.min(R,B));
+    }
+  });
+  o.hidden=false;$('#hint').hidden=true;
+  $('#dl').disabled=$('#dlp').disabled=$('#pr').disabled=!cs.length;
+  info();
+}
+function info(m){
+  const t=TX[S.lang],el=$('#info');
+  if(!src){el.textContent=m||'';return}
+  if(m){el.textContent=m;return}
+  if(!cards.length){el.textContent=t.none;return}
+  const px=src.pxMm,r=n=>(n/px).toFixed(1);
+  let h='<div>'+cards.length+' '+t.found+'</div>';
+  cards.forEach((a,i)=>h+=t.card+' '+(i+1)+': '+r(a.x2-a.x1)+' × '+r(a.y2-a.y1)+' mm<br>');
+  if(src.raw.length>1){
+    const a=src.raw[0],b=src.raw[1];
+    h+=t.diff+': '+(Math.abs((a.x2-a.x1)-(b.x2-b.x1))/px).toFixed(1)+' × '+(Math.abs((a.y2-a.y1)-(b.y2-b.y1))/px).toFixed(1)+' mm';
+  }
+  el.innerHTML=h;
+}
+let DL=null;
+try{window.claude&&claude.use('downloads').then(d=>DL=d).catch(()=>{})}catch(e){}
+async function saveFile(name,mk){
+  try{
+    const b=await mk();
+    if(!DL&&window.claude)DL=await claude.use('downloads');
+    if(DL)await DL.save({filename:name,data:b});
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove()}
+    info(TX[S.lang].saved+name);
+  }catch(e){if(!e||e.code!=='declined')info(TX[S.lang].saveerr+' ('+((e&&(e.code||e.message))||'')+')')}
+}
+$('#dl').onclick=()=>saveFile(BASE+'-cut-mark.png',()=>new Promise(r=>$('#out').toBlob(r,'image/png')));
+$('#dlp').onclick=()=>saveFile(BASE+'-cut-mark.pdf',pdfBlob);
+async function pdfBlob(){
+  const o=$('#out'),w=o.width,h=o.height,d=o.getContext('2d').getImageData(0,0,w,h).data;
+  const rgb=new Uint8Array(w*h*3);
+  for(let i=0,j=0;i<d.length;i+=4,j+=3){rgb[j]=d[i];rgb[j+1]=d[i+1];rgb[j+2]=d[i+2]}
+  const z=await new Response(new Blob([rgb]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer();
+  const pw=(w/src.pxMm/25.4*72).toFixed(2),ph=(h/src.pxMm/25.4*72).toFixed(2),enc=new TextEncoder();
+  const parts=[],off=[];let len=0;
+  const add=x=>{const u=typeof x==='string'?enc.encode(x):x;parts.push(u);len+=u.length};
+  const obj=(n,s,bin)=>{off[n]=len;add(n+' 0 obj\n'+s);if(bin){add(bin);add('\nendstream')}add('\nendobj\n')};
+  add('%PDF-1.4\n');
+  obj(1,'<</Type/Catalog/Pages 2 0 R>>');
+  obj(2,'<</Type/Pages/Kids[3 0 R]/Count 1>>');
+  obj(3,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+pw+' '+ph+']/Resources<</XObject<</Im0 5 0 R>>>>/Contents 4 0 R>>');
+  const cmd='q '+pw+' 0 0 '+ph+' 0 0 cm /Im0 Do Q';
+  obj(4,'<</Length '+cmd.length+'>>\nstream\n'+cmd+'\nendstream');
+  obj(5,'<</Type/XObject/Subtype/Image/Width '+w+'/Height '+h+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/FlateDecode/Length '+z.byteLength+'>>\nstream\n',new Uint8Array(z));
+  const xo=len;let x='xref\n0 6\n0000000000 65535 f \n';
+  for(let n=1;n<=5;n++)x+=String(off[n]).padStart(10,'0')+' 00000 n \n';
+  add(x+'trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n'+xo+'\n%%EOF');
+  return new Blob(parts,{type:'application/pdf'});
+}
+$('#pr').onclick=()=>{
+  const o=$('#out'),i=$('#ppi');
+  i.src=o.toDataURL('image/png');
+  i.style.width=(o.width/src.pxMm).toFixed(2)+'mm';
+  setTimeout(()=>{try{print()}catch(e){}},80);
+};
+ui();
+</script>
+</body>
+</html>
